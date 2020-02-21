@@ -1,4 +1,4 @@
-CliWrap v3.0 introduced a lot of breaking changes. This guide should cover most of the common scenarios with suggestions how to migrate to the latest version of CliWrap. If you still have problems or questions, create a [new issue](https://github.com/Tyrrrz/CliWrap/issues).
+CliWrap v3.0 introduced a lot of breaking changes. This guide should cover most of the common scenarios with suggestions on how to migrate your code to the latest version of CliWrap. If you still have problems or questions, create a [new issue](https://github.com/Tyrrrz/CliWrap/issues).
 
 # Basic execution scenarios
 
