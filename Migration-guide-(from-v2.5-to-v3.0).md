@@ -172,8 +172,8 @@ With piping:
 
 ```csharp
 var result = await Cli.Wrap("cli.exe")
-    .WithStandardOutputPipe(PipeTarget.ToDelegate(l => Console.WriteLine($"StdOut> {l}"))
-    .WithStandardErrorPipe(PipeTarget.ToDelegate(l => Console.WriteLine($"StdErr> {l}"))
+    .WithStandardOutputPipe(PipeTarget.ToDelegate(l => Console.WriteLine($"StdOut> {l}")))
+    .WithStandardErrorPipe(PipeTarget.ToDelegate(l => Console.WriteLine($"StdErr> {l}")))
     .ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
 ```
 
