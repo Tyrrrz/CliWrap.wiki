@@ -171,11 +171,20 @@ var result = await Cli.Wrap("cli.exe")
 With piping:
 
 ```csharp
+var result = await Cli.Wrap("cli.exe")
+    .WithStandardOutputPipe(PipeTarget.ToDelegate(l => Console.WriteLine($"StdOut> {l}"))
+    .WithStandardErrorPipe(PipeTarget.ToDelegate(l => Console.WriteLine($"StdErr> {l}"))
+    .ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
+```
+
+Or
+
+```csharp
 var stdOutHandler = new Action<string>(l => Console.WriteLine($"StdOut> {l}"));
 var stdErrHandler = new Action<string>(l => Console.WriteLine($"StdErr> {l}"));
 
 var cmd = Cli.Wrap("cli.exe") | (stdOutHandler, stdErrHandler);
-await cmd.ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
+var result = await cmd.ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
 ```
 
 With async event streams:
