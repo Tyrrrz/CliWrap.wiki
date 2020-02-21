@@ -40,6 +40,10 @@ var result = await Cli.Wrap("cli.exe")
     .ExecuteAsync();
 ```
 
+\* Note, synchronous `Execute()` is now gone. Use `ExecuteAsync()` or, if you really can't, resort to `ExecuteAsync().GetAwaiter().GetResult()`.
+
+\*\* Note, `ExecuteAndForget()` is now gone. If you really need to, use `ExecuteAsync()` without awaiting it.
+
 # Command configuration
 
 ## Setting arguments
@@ -134,3 +138,71 @@ await result = Cli.Wrap("foo")
 **CliWrap v3.0**
 
 ```csharp
+await result = Cli.Wrap("foo")
+    .ExecuteBufferedAsync(Encoding.UTF8, Encoding.UTF8);
+
+// -or-
+
+await result = Cli.Wrap("foo")
+    .ExecuteBufferedAsync(Encoding.UTF8);
+```
+
+# Callbacks
+
+Callbacks have been removed, but you can achieve the same result through piping or event streams.
+
+**CliWrap v2.5**
+
+```csharp
+var result = await Cli.Wrap("cli.exe")
+    .SetStandardOutputCallback(l => Console.WriteLine($"StdOut> {l}"))
+    .SetStandardErrorCallback(l => Console.WriteLine($"StdErr> {l}"))
+    .ExecuteAsync();
+```
+
+**CliWrap v3.0**
+
+```csharp
+// With piping
+var stdOutHandler = new Action<string>(l => Console.WriteLine($"StdOut> {l}"));
+var stdErrHandler = new Action<string>(l => Console.WriteLine($"StdErr> {l}"));
+
+var cmd = Cli.Wrap("cli.exe") | (stdOutHandler, stdErrHandler);
+await cmd.ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
+
+// With async event streams
+await foreach (var cmdEvent in Cli.Wrap("cli.exe").ListenAsync())
+{
+    cmdEvent
+        .OnStandardOutput(e => Console.WriteLine($"StdOut> {e.Text}"))
+        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"))
+}
+
+// With observable event streams
+// (to be added when the design is finalized)
+```
+
+# Cancellation
+
+**CliWrap v2.5**
+
+```csharp
+using var cts = new CancellationTokenSource();
+
+cts.CancelAfter(TimeSpan.FromSeconds(5));
+
+var result = await Cli.Wrap("cli.exe")
+    .SetCancellationToken(cts.Token)
+    .ExecuteAsync();
+```
+
+**CliWrap v3.0**
+
+```csharp
+using var cts = new CancellationTokenSource();
+
+cts.CancelAfter(TimeSpan.FromSeconds(5));
+
+var result = await Cli.Wrap("cli.exe")
+    .ExecuteAsync(cts.Token);
+```
