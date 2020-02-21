@@ -58,9 +58,11 @@ Cli.Wrap("foo").SetArguments("bar baz");
 
 ```csharp
 Cli.Wrap("foo").WithArguments("bar baz");
+```
 
-// -or-
+Or
 
+```csharp
 Cli.Wrap("foo").WithArguments(a => a.Add("bar").Add("baz"));
 ```
 
@@ -111,9 +113,11 @@ Cli.Wrap("foo")
 ```csharp
 Cli.Wrap("foo")
     .WithValidation(CommandResultValidation.ZeroExitCode);
+```
 
-// -or-
+Or
 
+```csharp
 Cli.Wrap("foo")
     .WithValidation(CommandResultValidation.None);
 ```
@@ -140,9 +144,11 @@ await result = Cli.Wrap("foo")
 ```csharp
 await result = Cli.Wrap("foo")
     .ExecuteBufferedAsync(Encoding.UTF8, Encoding.UTF8);
+```
 
-// -or-
+Or
 
+```csharp
 await result = Cli.Wrap("foo")
     .ExecuteBufferedAsync(Encoding.UTF8);
 ```
@@ -162,23 +168,29 @@ var result = await Cli.Wrap("cli.exe")
 
 **CliWrap v3.0**
 
+With piping:
+
 ```csharp
-// With piping
 var stdOutHandler = new Action<string>(l => Console.WriteLine($"StdOut> {l}"));
 var stdErrHandler = new Action<string>(l => Console.WriteLine($"StdErr> {l}"));
 
 var cmd = Cli.Wrap("cli.exe") | (stdOutHandler, stdErrHandler);
 await cmd.ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
+```
 
-// With async event streams
+With async event streams:
+
+```csharp
 await foreach (var cmdEvent in Cli.Wrap("cli.exe").ListenAsync())
 {
     cmdEvent
         .OnStandardOutput(e => Console.WriteLine($"StdOut> {e.Text}"))
         .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"))
 }
+```
 
-// With observable event streams
+With observable event streams:
+```csharp
 // (to be added when the design is finalized)
 ```
 
@@ -225,9 +237,11 @@ var result = await Cli.Wrap("cli.exe")
 var result = await Cli.Wrap("cli.exe")
     .WithStandardInputPipe(PipeSource.FromString("Hello world from stdin!"))
     .ExecuteAsync();
+```
 
-// -or-
+Or
 
+```csharp
 var result = await ("Hello world from stdin!" | Cli.Wrap("cli.exe")).ExecuteAsync();
 ```
 
