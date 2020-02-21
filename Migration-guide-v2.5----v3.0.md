@@ -206,3 +206,29 @@ cts.CancelAfter(TimeSpan.FromSeconds(5));
 var result = await Cli.Wrap("cli.exe")
     .ExecuteAsync(cts.Token);
 ```
+
+# Piping stdin
+
+CliWrap v3.0 has support for a very wide range of piping scenarios while older versions of CliWrap only supported piping stdin from a regular stream or a string.
+
+**CliWrap v2.5**
+
+```csharp
+var result = await Cli.Wrap("cli.exe")
+    .SetStandardInput("Hello world from stdin!")
+    .ExecuteAsync();
+```
+
+**CliWrap v3.0**
+
+```csharp
+var result = await Cli.Wrap("cli.exe")
+    .WithStandardInputPipe(PipeSource.FromString("Hello world from stdin!"))
+    .ExecuteAsync();
+
+// -or-
+
+var result = await ("Hello world from stdin!" | Cli.Wrap("cli.exe")).ExecuteAsync();
+```
+
+More info on what you can do with piping you can find in the readme.
