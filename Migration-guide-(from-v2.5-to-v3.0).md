@@ -194,7 +194,7 @@ await foreach (var cmdEvent in Cli.Wrap("cli.exe").ListenAsync())
 {
     cmdEvent
         .OnStandardOutput(e => Console.WriteLine($"StdOut> {e.Text}"))
-        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"))
+        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"));
 }
 ```
 
@@ -205,7 +205,7 @@ await Cli.Wrap("cli.exe").Observe().ForEachAsync(cmdEvent =>
 {
     cmdEvent
         .OnStandardOutput(e => Console.WriteLine($"StdOut> {e.Text}"))
-        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"))
+        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"));
 });
 ```
 
