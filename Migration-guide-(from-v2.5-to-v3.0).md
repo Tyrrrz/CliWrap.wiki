@@ -192,9 +192,15 @@ With async event streams:
 ```csharp
 await foreach (var cmdEvent in Cli.Wrap("cli.exe").ListenAsync())
 {
-    cmdEvent
-        .OnStandardOutput(e => Console.WriteLine($"StdOut> {e.Text}"))
-        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"));
+    switch (cmdEvent)
+    {
+        case StandardOutputCommandEvent stdOut:
+            Console.WriteLine($"StdOut> {stdOut.Text}");
+            break;
+        case StandardErrorCommandEvent stdErr:
+            Console.WriteLine($"StdErr> {stdErr.Text}");
+            break;
+    }
 }
 ```
 
@@ -203,9 +209,15 @@ With observable event streams:
 ```csharp
 await Cli.Wrap("cli.exe").Observe().ForEachAsync(cmdEvent =>
 {
-    cmdEvent
-        .OnStandardOutput(e => Console.WriteLine($"StdOut> {e.Text}"))
-        .OnStandardError(e => Console.WriteLine($"StdErr> {e.Text}"));
+    switch (cmdEvent)
+    {
+        case StandardOutputCommandEvent stdOut:
+            Console.WriteLine($"StdOut> {stdOut.Text}");
+            break;
+        case StandardErrorCommandEvent stdErr:
+            Console.WriteLine($"StdErr> {stdErr.Text}");
+            break;
+    }
 });
 ```
 
