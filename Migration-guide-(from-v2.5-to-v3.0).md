@@ -272,4 +272,27 @@ Or
 var result = await ("Hello world from stdin!" | Cli.Wrap("cli.exe")).ExecuteAsync();
 ```
 
-More info on what you can do with piping you can find in the readme.
+Check out readme to see what else you can do with piping in v3.0!
+
+# Getting process ID
+
+**CliWrap v2.5**
+
+```csharp
+var cmd = Cli.Wrap("cli.exe");
+var task = cmd.ExecuteAsync();
+
+var processId = cmd.ProcessId.Value;
+
+await task;
+```
+
+**CliWrap v3.0**
+
+```csharp
+var task = Cli.Wrap("cli.exe").ExecuteAsync();
+
+var processId = task.ProcessId;
+
+await task;
+```
