@@ -54,10 +54,22 @@ var result = await Cli.Wrap("cli.exe")
 Cli.Wrap("foo").SetArguments("bar baz");
 ```
 
+Or
+
+```csharp
+Cli.Wrap("foo").SetArguments(new[] {"bar", "baz"});
+```
+
 **CliWrap v3.0**
 
 ```csharp
 Cli.Wrap("foo").WithArguments("bar baz");
+```
+
+Or
+
+```csharp
+Cli.Wrap("foo").WithArguments(new[] {"bar", "baz"});
 ```
 
 Or
