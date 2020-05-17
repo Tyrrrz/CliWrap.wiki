@@ -192,10 +192,10 @@ var result = await Cli.Wrap("cli.exe")
 Or
 
 ```csharp
-var stdOutHandler = new Action<string>(l => Console.WriteLine($"StdOut> {l}"));
-var stdErrHandler = new Action<string>(l => Console.WriteLine($"StdErr> {l}"));
+void StdOutHandler(string l) => Console.WriteLine($"StdOut> {l}");
+void StdErrHandler(string l) => Console.WriteLine($"StdErr> {l}");
 
-var cmd = Cli.Wrap("cli.exe") | (stdOutHandler, stdErrHandler);
+var cmd = Cli.Wrap("cli.exe") | (StdOutHandler, StdErrHandler);
 var result = await cmd.ExecuteAsync(); // await cmd.ExecuteBufferedAsync();
 ```
 
@@ -315,7 +315,7 @@ With v3.0 and going forward, CliWrap will not be providing autotelic interfaces 
 
 From "Excerpt from Agile Principles, Patterns, and Practices in C#":
 
-![Excerpt from Agile Principles, Patterns, and Practices in C#](https://i.imgur.com/RMtC1pO.png).
+![Excerpt from Agile Principles, Patterns, and Practices in C#](https://i.imgur.com/RMtC1pO.png)
 
 Extrapolating from that, if you want to mock the dependency represented by an external CLI or a command, you need to put an abstraction in place at the system boundary that makes sense for your particular use case. For example, if you are using CliWrap to call `docker-compose`, you would have an `IDockerCompose` abstraction that has methods like `Up(...)`, `Down(...)` etc. The default implementation of `IDockerCompose` would use CliWrap while your tests can use a mock instead.
 
