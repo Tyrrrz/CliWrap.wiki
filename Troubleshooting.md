@@ -1,6 +1,4 @@
-# Troubleshooting
-
-## Error: Failed to obtain process handle
+# Error: Failed to obtain process handle
 
 Sometimes, when trying to run a command, you may find the following exception thrown:
 
